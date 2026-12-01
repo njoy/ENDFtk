@@ -39,7 +39,7 @@ void wrapUnresolvedEnergyDependentFissionWidths( python::module& module, python:
   component
   .def(
 
-    python::init< double, double, bool, std::vector< double >&&,
+    python::init< double, double, int, std::vector< double >&&,
                   std::vector< LValue >&& >(),
     python::arg( "spin" ), python::arg( "ap" ), python::arg( "lssf" ),
     python::arg( "energies" ), python::arg( "lvalues" ),

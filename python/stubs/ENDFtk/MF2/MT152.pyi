@@ -20,7 +20,7 @@ class Section:
             section    the string representing the section
         """
     @typing.overload
-    def __init__(self, zaid: int, awr: float, lssf: bool, interpolation: int, temperature: float, dilutions: list[float], energies: list[float], total: list[list[float]], elastic: list[list[float]], fission: list[list[float]], capture: list[list[float]], cwtotal: list[list[float]]) -> None:
+    def __init__(self, zaid: int, awr: float, lssf: int, interpolation: int, temperature: float, dilutions: list[float], energies: list[float], total: list[list[float]], elastic: list[list[float]], fission: list[list[float]], capture: list[list[float]], cwtotal: list[list[float]]) -> None:
         """
         Initialise the section
         
@@ -45,7 +45,7 @@ class Section:
                              (nunr values of nsigz values)
         """
     @typing.overload
-    def __init__(self, zaid: float, awr: float, lssf: bool, interpolation: int, temperature: float, energies: list[float], total: list[float], elastic: list[float], fission: list[float], capture: list[float], cwtotal: list[float]) -> None:
+    def __init__(self, zaid: float, awr: float, lssf: int, interpolation: int, temperature: float, energies: list[float], total: list[float], elastic: list[float], fission: list[float], capture: list[float], cwtotal: list[float]) -> None:
         """
         Initialise the section for infinite dilution only
         
@@ -101,7 +101,7 @@ class Section:
         The unresolved resonance energies
         """
     @property
-    def LSSF(self) -> bool:
+    def LSSF(self) -> int:
         """
         The self-shielding only flag
         """

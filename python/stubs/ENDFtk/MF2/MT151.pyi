@@ -2556,7 +2556,7 @@ class UnresolvedEnergyDependent:
             mt        the MT number of the section
         """
     @typing.overload
-    def __init__(self, spin: float, ap: float, lssf: bool, lvalues: list[UnresolvedEnergyDependentLValue]) -> None:
+    def __init__(self, spin: float, ap: float, lssf: int, lvalues: list[UnresolvedEnergyDependentLValue]) -> None:
         """
         Initialise the component
         
@@ -2607,7 +2607,7 @@ class UnresolvedEnergyDependent:
         The resonance type (resolved or unresolved)
         """
     @property
-    def LSSF(self) -> bool:
+    def LSSF(self) -> int:
         """
         The self-shielding only flag
         """
@@ -2686,7 +2686,7 @@ class UnresolvedEnergyDependentFissionWidths:
             mt        the MT number of the section
         """
     @typing.overload
-    def __init__(self, spin: float, ap: float, lssf: bool, energies: list[float], lvalues: list[UnresolvedEnergyDependentFissionWidthsLValue]) -> None:
+    def __init__(self, spin: float, ap: float, lssf: int, energies: list[float], lvalues: list[UnresolvedEnergyDependentFissionWidthsLValue]) -> None:
         """
         Initialise the component
         
@@ -2743,7 +2743,7 @@ class UnresolvedEnergyDependentFissionWidths:
         The resonance type (resolved or unresolved)
         """
     @property
-    def LSSF(self) -> bool:
+    def LSSF(self) -> int:
         """
         The self-shielding only flag
         """
@@ -3400,7 +3400,7 @@ class UnresolvedEnergyIndependent:
             mt        the MT number of the section
         """
     @typing.overload
-    def __init__(self, spin: float, ap: float, lssf: bool, lvalues: list[UnresolvedEnergyIndependentLValue]) -> None:
+    def __init__(self, spin: float, ap: float, lssf: int, lvalues: list[UnresolvedEnergyIndependentLValue]) -> None:
         """
         Initialise the component
         
@@ -3451,7 +3451,7 @@ class UnresolvedEnergyIndependent:
         The resonance type (resolved or unresolved)
         """
     @property
-    def LSSF(self) -> bool:
+    def LSSF(self) -> int:
         """
         The self-shielding only flag
         """

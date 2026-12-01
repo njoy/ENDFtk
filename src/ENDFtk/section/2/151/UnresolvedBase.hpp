@@ -12,7 +12,7 @@ class UnresolvedBase : public UnresolvedBaseWithoutSpin< Derived, LValue > {
 
   double spi_;
   double ap_;
-  bool lssf_;
+  int lssf_;
 
 protected:
 
@@ -34,7 +34,7 @@ protected:
    *  @param[in] lssf      the self-shielding only flag
    *  @param[in] lvalues   the l values and the resonance parameters
    */
-  UnresolvedBase( double spi, double ap, bool lssf,
+  UnresolvedBase( double spi, double ap, int lssf,
                   std::vector< LValue >&& lvalues ) :
       // no need for a try ... catch: nothing can go wrong here
       UnresolvedBaseWithoutSpin< Derived >( std::move( lvalues ) ),
@@ -88,7 +88,7 @@ public:
   /**
    *  @brief Return the self-shielding only flag
    */
-  bool LSSF() const { return this->lssf_; }
+  int LSSF() const { return this->lssf_; }
 
   using UnresolvedBaseWithoutSpin< Derived >::type;
   using UnresolvedBaseWithoutSpin< Derived >::representation;

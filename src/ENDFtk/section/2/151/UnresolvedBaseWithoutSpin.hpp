@@ -116,7 +116,7 @@ public:
   /**
    *  @brief Return the self-shielding only flag
    */
-  bool selfShieldingOnly() const {
+  int selfShieldingOnly() const {
 
     return static_cast< const Derived* >( this )->LSSF();
   }

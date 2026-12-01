@@ -39,7 +39,7 @@ void wrapUnresolvedEnergyDependent( python::module& module, python::module& view
   component
   .def(
 
-    python::init< double, double, bool, std::vector< LValue >&& >(),
+    python::init< double, double, int, std::vector< LValue >&& >(),
     python::arg( "spin" ), python::arg( "ap" ), python::arg( "lssf" ),
     python::arg( "lvalues" ),
     "Initialise the component\n\n"

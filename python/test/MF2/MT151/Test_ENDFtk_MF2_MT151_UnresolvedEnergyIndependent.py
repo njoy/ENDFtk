@@ -38,7 +38,7 @@ class Test_ENDFtk_MF2_MT151_UnresolvedEnergyIndependent( unittest.TestCase ) :
             self.assertAlmostEqual( 0.0, chunk.spin )
             self.assertAlmostEqual( 0.6233, chunk.AP )
             self.assertAlmostEqual( 0.6233, chunk.scattering_radius )
-            self.assertEqual( False, chunk.LSSF )
+            self.assertEqual( 0, chunk.LSSF )
             self.assertEqual( False, chunk.self_shielding_only )
 
             self.assertEqual( 3, chunk.NLS )
@@ -346,7 +346,7 @@ class Test_ENDFtk_MF2_MT151_UnresolvedEnergyIndependent( unittest.TestCase ) :
 
         # the data is given explicitly
         chunk = UnresolvedEnergyIndependent(
-                    spin = 0.0, ap = 0.6233, lssf = False,
+                    spin = 0.0, ap = 0.6233, lssf = 0,
                     lvalues = [ UnresolvedEnergyIndependentLValue(
                                   138.709, 0, [ 0.5 ], [ 4400. ], [ 1 ], [ 0.44 ], [ 0.05 ] ),
                                 UnresolvedEnergyIndependentLValue(
@@ -374,7 +374,7 @@ class Test_ENDFtk_MF2_MT151_UnresolvedEnergyIndependent( unittest.TestCase ) :
 
         with self.assertRaises( Exception ) :
 
-            chunk = UnresolvedEnergyIndependent( spin = 0.0, ap = 0.6233, lssf = False, lvalues = [] )
+            chunk = UnresolvedEnergyIndependent( spin = 0.0, ap = 0.6233, lssf = 0, lvalues = [] )
 
         with self.assertRaises( Exception ) :
 

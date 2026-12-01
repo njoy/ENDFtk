@@ -29,7 +29,7 @@ SCENARIO( "section::Type< 2, 152 >" ) {
 
       int zaid = 94239;
       double awr = 2.369986e+2;
-      bool lssf = true;
+      int lssf = 1;
       int interpolation = 2;
       double temperature = 0.;
 
@@ -154,7 +154,7 @@ SCENARIO( "section::Type< 2, 152 >" ) {
 
       int zaid = 94239;
       double awr = 2.369986e+2;
-      bool lssf = true;
+      int lssf = 1;
       int interpolation = 2;
       double temperature = 0.;
 
@@ -186,7 +186,7 @@ SCENARIO( "section::Type< 2, 152 >" ) {
 
       int zaid = 94239;
       double awr = 2.369986e+2;
-      bool lssf = true;
+      int lssf = 1;
       int interpolation = 2;
       double temperature = 0.;
 

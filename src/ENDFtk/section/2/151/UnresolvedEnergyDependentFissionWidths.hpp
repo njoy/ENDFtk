@@ -85,7 +85,7 @@ public:
    *  @param[in] energies   the energy values for which fission widths are given
    *  @param[in] lvalues    the l values and the resonance parameters
    */
-  UnresolvedEnergyDependentFissionWidths( double spi, double ap, bool lssf,
+  UnresolvedEnergyDependentFissionWidths( double spi, double ap, int lssf,
                                           std::vector< double >&& energies,
                                           std::vector< LValue >&& lvalues )
     try : UnresolvedEnergyDependentFissionWidths( ListRecord( spi, ap, lssf,
@@ -171,7 +171,7 @@ public:
   /**
    *  @brief Return the self-shielding only flag
    */
-  bool LSSF() const { return this->energies_.L1(); }
+  int LSSF() const { return this->energies_.L1(); }
 
   /**
    *  @brief Return the energy values

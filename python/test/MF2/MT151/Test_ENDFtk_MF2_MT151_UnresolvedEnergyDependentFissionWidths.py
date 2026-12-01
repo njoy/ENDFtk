@@ -64,7 +64,7 @@ class Test_ENDFtk_MF2_MT151_UnresolvedEnergyDependentFissionWidths( unittest.Tes
             self.assertAlmostEqual( 0.0, chunk.spin )
             self.assertAlmostEqual( 0.888, chunk.AP )
             self.assertAlmostEqual( 0.888, chunk.scattering_radius )
-            self.assertEqual( False, chunk.LSSF )
+            self.assertEqual( 0, chunk.LSSF )
             self.assertEqual( False, chunk.self_shielding_only )
 
             self.assertEqual( 2, chunk.NLS )
@@ -244,7 +244,7 @@ class Test_ENDFtk_MF2_MT151_UnresolvedEnergyDependentFissionWidths( unittest.Tes
 
         # the data is given explicitly
         chunk = UnresolvedEnergyDependentFissionWidths(
-                    spin = 0.0, ap = 0.888, lssf = False,
+                    spin = 0.0, ap = 0.888, lssf = 0,
                     energies =[ 5.700000e+3, 7.000000e+3, 8.000000e+3, 9.000000e+3, 1.000000e+4,
                                 1.200000e+4, 1.400000e+4, 1.600000e+4, 1.800000e+4, 2.000000e+4,
                                 2.500000e+4, 3.000000e+4, 3.500000e+4, 4.000000e+4 ],
@@ -286,7 +286,7 @@ class Test_ENDFtk_MF2_MT151_UnresolvedEnergyDependentFissionWidths( unittest.Tes
 
         with self.assertRaises( Exception ) :
 
-            chunk = UnresolvedEnergyDependentFissionWidths( spin = 0.0, ap = 0.6233, lssf = False, lvalues = [] )
+            chunk = UnresolvedEnergyDependentFissionWidths( spin = 0.0, ap = 0.6233, lssf = 0, lvalues = [] )
 
         with self.assertRaises( Exception ) :
 

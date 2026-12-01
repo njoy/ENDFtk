@@ -46,7 +46,7 @@ public:
    *  @param[in] lssf      the self-shielding only flag
    *  @param[in] lvalues   the l values and the resonance parameters
    */
-  UnresolvedEnergyDependent( double spi, double ap, bool lssf,
+  UnresolvedEnergyDependent( double spi, double ap, int lssf,
                              std::vector< LValue >&& lvalues )
     try : UnresolvedBase( spi, ap, lssf, std::move( lvalues ) ) {}
     catch ( std::exception& e ) {

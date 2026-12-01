@@ -28,7 +28,7 @@ namespace section {
 
     /* fields */
 
-    bool lssf_;
+    int lssf_;
     int interpolation_;
     ListRecord data_;
 
@@ -179,7 +179,7 @@ namespace section {
     /**
      *  @brief Intermediate private constructor
      */
-    Type( int zaid, double awr, bool lssf, int interpolation,
+    Type( int zaid, double awr, int lssf, int interpolation,
           ListRecord&& list ) :
       BaseWithoutMT( zaid, awr ), lssf_( lssf ), interpolation_( interpolation ),
       data_( std::move( list ) ) {
@@ -221,7 +221,7 @@ namespace section {
      *  @param[in] cwTotal         the current weighted total cross section values
      *                             (nunr values of nsigz values)
      */
-    Type( int zaid, double awr, bool lssf, int interpolation, double temperature,
+    Type( int zaid, double awr, int lssf, int interpolation, double temperature,
           std::vector< double >&& dilutions, std::vector< double >&& energies,
           std::vector< std::vector< double > >&& total,
           std::vector< std::vector< double > >&& elastic,
@@ -259,7 +259,7 @@ namespace section {
      *  @param[in] cwTotal         the current weighted total cross section values
      *                             (nunr values)
      */
-    Type( int zaid, double awr, bool lssf, int interpolation, double temperature,
+    Type( int zaid, double awr, int lssf, int interpolation, double temperature,
           std::vector< double >&& energies, std::vector< double >&& total,
           std::vector< double >&& elastic, std::vector< double >&& fission,
           std::vector< double >&& capture, std::vector< double >&& cwTotal )
@@ -355,12 +355,12 @@ namespace section {
     /**
      *  @brief Return the self-shielding only flag
      */
-    bool LSSF() const { return this->lssf_; }
+    int LSSF() const { return this->lssf_; }
 
     /**
      *  @brief Return the self-shielding only flag
      */
-    bool selfShieldingOnly() const { return this->LSSF(); }
+    int selfShieldingOnly() const { return this->LSSF(); }
 
     /**
      *  @brief Return the interpolation flag
