@@ -39,7 +39,6 @@ class Test_ENDFtk_MF2_MT151_UnresolvedEnergyIndependent( unittest.TestCase ) :
             self.assertAlmostEqual( 0.6233, chunk.AP )
             self.assertAlmostEqual( 0.6233, chunk.scattering_radius )
             self.assertEqual( 0, chunk.LSSF )
-            self.assertEqual( False, chunk.self_shielding_only )
 
             self.assertEqual( 3, chunk.NLS )
 

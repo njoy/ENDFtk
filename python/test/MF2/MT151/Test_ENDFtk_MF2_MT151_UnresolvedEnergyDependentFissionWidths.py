@@ -65,7 +65,6 @@ class Test_ENDFtk_MF2_MT151_UnresolvedEnergyDependentFissionWidths( unittest.Tes
             self.assertAlmostEqual( 0.888, chunk.AP )
             self.assertAlmostEqual( 0.888, chunk.scattering_radius )
             self.assertEqual( 0, chunk.LSSF )
-            self.assertEqual( False, chunk.self_shielding_only )
 
             self.assertEqual( 2, chunk.NLS )
 

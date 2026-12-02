@@ -190,7 +190,6 @@ public:
 
   using UnresolvedBaseWithoutSpin::spin;
   using UnresolvedBaseWithoutSpin::scatteringRadius;
-  using UnresolvedBaseWithoutSpin::selfShieldingOnly;
 
   using UnresolvedBaseWithoutSpin::type;
   using UnresolvedBaseWithoutSpin::representation;

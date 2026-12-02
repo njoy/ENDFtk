@@ -358,11 +358,6 @@ namespace section {
     int LSSF() const { return this->lssf_; }
 
     /**
-     *  @brief Return the self-shielding only flag
-     */
-    int selfShieldingOnly() const { return this->LSSF(); }
-
-    /**
      *  @brief Return the interpolation flag
      */
     int interpolation() const { return this->interpolation_; }

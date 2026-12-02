@@ -207,7 +207,6 @@ void verifyChunk( const UnresolvedEnergyDependentFissionWidths& chunk ) {
   CHECK_THAT( 0.888, WithinRel( chunk.AP() ) );
   CHECK_THAT( 0.888, WithinRel( chunk.scatteringRadius() ) );
   CHECK( 0 == chunk.LSSF() );
-  CHECK( 0 == chunk.selfShieldingOnly() );
 
   CHECK( 2 == chunk.NLS() );
 

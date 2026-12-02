@@ -108,12 +108,6 @@ void wrapSection_2_152( python::module& module, python::module& ) {
   )
   .def_property_readonly(
 
-    "self_shielding_only",
-    &Section::selfShieldingOnly,
-    "The self-shielding only flag"
-  )
-  .def_property_readonly(
-
     "interpolation",
     &Section::interpolation,
     "The interpolation flag"

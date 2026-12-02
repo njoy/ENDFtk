@@ -216,11 +216,6 @@ class Section:
         The MT number of the section
         """
     @property
-    def self_shielding_only(self) -> bool:
-        """
-        The self-shielding only flag
-        """
-    @property
     def target_identifier(self) -> int:
         """
         The ZA identifier for the section

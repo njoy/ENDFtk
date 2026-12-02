@@ -2652,11 +2652,6 @@ class UnresolvedEnergyDependent:
         The scattering radius
         """
     @property
-    def self_shielding_only(self) -> bool:
-        """
-        The self-shielding only flag
-        """
-    @property
     def spin(self) -> float:
         """
         The target spin
@@ -2796,11 +2791,6 @@ class UnresolvedEnergyDependentFissionWidths:
     def scattering_radius(self) -> float:
         """
         The scattering radius
-        """
-    @property
-    def self_shielding_only(self) -> bool:
-        """
-        The self-shielding only flag
         """
     @property
     def spin(self) -> float:
@@ -3494,11 +3484,6 @@ class UnresolvedEnergyIndependent:
     def scattering_radius(self) -> float:
         """
         The scattering radius
-        """
-    @property
-    def self_shielding_only(self) -> bool:
-        """
-        The self-shielding only flag
         """
     @property
     def spin(self) -> float:

@@ -104,7 +104,6 @@ public:
   using UnresolvedBase::AP;
   using UnresolvedBase::scatteringRadius;
   using UnresolvedBase::LSSF;
-  using UnresolvedBase::selfShieldingOnly;
 
   using UnresolvedBase::type;
   using UnresolvedBase::representation;

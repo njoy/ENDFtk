@@ -120,12 +120,6 @@ void wrapUnresolvedEnergyDependentFissionWidths( python::module& module, python:
   )
   .def_property_readonly(
 
-    "self_shielding_only",
-    [] ( const Component& self ) { return self.selfShieldingOnly(); },
-    "The self-shielding only flag"
-  )
-  .def_property_readonly(
-
     "NLS",
     [] ( const Component& self ) { return self.NLS(); },
     "The number of l values for which resonance parameters are given"
