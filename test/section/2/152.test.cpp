@@ -245,6 +245,7 @@ void verifyChunkWithOneDilution( const section::Type< 2, 152 >& chunk ) {
   CHECK_THAT( 2.369986e+2, WithinRel( chunk.atomicWeightRatio() ) );
 
   CHECK( 1 == chunk.LSSF() );
+  CHECK( 1 == chunk.crossSectionInterpretationFlag() );
   CHECK( 2 == chunk.interpolation() );
 
   CHECK( 19 == chunk.NW() );

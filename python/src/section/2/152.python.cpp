@@ -108,6 +108,12 @@ void wrapSection_2_152( python::module& module, python::module& ) {
   )
   .def_property_readonly(
 
+    "cross_section_interpretation_flag",
+    &Section::crossSectionInterpretationFlag,
+    "The cross section interpretation flag (the LSSF flag)"
+  )
+  .def_property_readonly(
+
     "interpolation",
     &Section::interpolation,
     "The interpolation flag"

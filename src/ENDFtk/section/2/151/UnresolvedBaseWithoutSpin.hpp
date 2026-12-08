@@ -114,6 +114,14 @@ public:
   }
 
   /**
+   *  @brief Return the cross section interpretation flag (the LSSF flag)
+   */
+  int crossSectionInterpretationFlag() const {
+
+    return static_cast< const Derived* >( this )->LSSF();
+  }
+
+  /**
    *  @brief Return the number of l values for which data is available
    */
   int NLS() const { return this->lvalues_.size(); }

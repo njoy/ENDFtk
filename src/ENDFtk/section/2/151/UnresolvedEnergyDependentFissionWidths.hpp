@@ -190,6 +190,7 @@ public:
 
   using UnresolvedBaseWithoutSpin::spin;
   using UnresolvedBaseWithoutSpin::scatteringRadius;
+  using UnresolvedBaseWithoutSpin::crossSectionInterpretationFlag;
 
   using UnresolvedBaseWithoutSpin::type;
   using UnresolvedBaseWithoutSpin::representation;

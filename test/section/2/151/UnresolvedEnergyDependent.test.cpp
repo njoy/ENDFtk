@@ -158,6 +158,7 @@ void verifyChunk( const UnresolvedEnergyDependent& chunk ) {
   CHECK_THAT( 0.67959, WithinRel( chunk.AP() ) );
   CHECK_THAT( 0.67959, WithinRel( chunk.scatteringRadius() ) );
   CHECK( 0 == chunk.LSSF() );
+  CHECK( 0 == chunk.crossSectionInterpretationFlag() );
 
   CHECK( 2 == chunk.NLS() );
 

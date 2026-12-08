@@ -2632,6 +2632,11 @@ class UnresolvedEnergyDependent:
         The average fission flag
         """
     @property
+    def cross_section_interpretation_flag(self) -> int:
+        """
+        The cross section interpretation flag (the LSSF flag)
+        """
+    @property
     def l_values(self) -> ...:
         """
         The l values and its resonance parameters
@@ -2766,6 +2771,11 @@ class UnresolvedEnergyDependentFissionWidths:
     def average_fission_width_flag(self) -> int:
         """
         The average fission flag
+        """
+    @property
+    def cross_section_interpretation_flag(self) -> int:
+        """
+        The cross section interpretation flag (the LSSF flag)
         """
     @property
     def energies(self) -> ...:
@@ -3464,6 +3474,11 @@ class UnresolvedEnergyIndependent:
     def average_fission_width_flag(self) -> int:
         """
         The average fission flag
+        """
+    @property
+    def cross_section_interpretation_flag(self) -> int:
+        """
+        The cross section interpretation flag (the LSSF flag)
         """
     @property
     def l_values(self) -> ...:

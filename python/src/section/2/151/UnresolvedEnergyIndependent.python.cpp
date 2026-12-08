@@ -118,6 +118,12 @@ void wrapUnresolvedEnergyIndependent( python::module& module, python::module& vi
   )
   .def_property_readonly(
 
+    "cross_section_interpretation_flag",
+    [] ( const Component& self ) { return self.crossSectionInterpretationFlag(); },
+    "The cross section interpretation flag (the LSSF flag)"
+  )
+  .def_property_readonly(
+
     "NLS",
     [] ( const Component& self ) { return self.NLS(); },
     "The number of l values for which resonance parameters are given"

@@ -103,6 +103,7 @@ public:
   using UnresolvedBase::AP;
   using UnresolvedBase::scatteringRadius;
   using UnresolvedBase::LSSF;
+  using UnresolvedBase::crossSectionInterpretationFlag;
 
   using UnresolvedBase::type;
   using UnresolvedBase::representation;

@@ -161,6 +161,11 @@ class Section:
         The capture cross section values for each energy and dilution
         """
     @property
+    def cross_section_interpretation_flag(self) -> int:
+        """
+        The cross section interpretation flag (the LSSF flag)
+        """
+    @property
     def current_weighted_total(self) -> ...:
         """
         The current weighted total cross section values for each energy and dilution

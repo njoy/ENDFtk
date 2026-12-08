@@ -95,6 +95,7 @@ public:
   using UnresolvedBaseWithoutSpin< Derived >::averageFissionWidthFlag;
   using UnresolvedBaseWithoutSpin< Derived >::spin;
   using UnresolvedBaseWithoutSpin< Derived >::scatteringRadius;
+  using UnresolvedBaseWithoutSpin< Derived >::crossSectionInterpretationFlag;
   using UnresolvedBaseWithoutSpin< Derived >::NLS;
   using UnresolvedBaseWithoutSpin< Derived >::numberLValues;
   using UnresolvedBaseWithoutSpin< Derived >::lValues;
