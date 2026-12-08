@@ -2,6 +2,7 @@
 Given here are some release notes for ENDFtk.
 
 ## ENDFtk v1.4.0
+This updates the LSSF interface to return an `int` type rather than a `bool`.
 
 ## ENDFtk v1.3.0
 
