@@ -31,7 +31,7 @@ protected:
    *
    *  @param[in] spi       the target spin value
    *  @param[in] ap        the scattering radius
-   *  @param[in] lssf      the self-shielding only flag
+   *  @param[in] lssf      the cross section interpretation flag
    *  @param[in] lvalues   the l values and the resonance parameters
    */
   UnresolvedBase( double spi, double ap, int lssf,
@@ -86,7 +86,7 @@ public:
   double AP() const { return this->ap_; }
 
   /**
-   *  @brief Return the self-shielding only flag
+   *  @brief Return the cross section interpretation flag
    */
   int LSSF() const { return this->lssf_; }
 

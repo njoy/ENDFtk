@@ -81,7 +81,7 @@ public:
    *
    *  @param[in] spi        the target spin value
    *  @param[in] ap         the scattering radius
-   *  @param[in] lssf       the self-shielding only flag
+   *  @param[in] lssf       the cross section interpretation flag
    *  @param[in] energies   the energy values for which fission widths are given
    *  @param[in] lvalues    the l values and the resonance parameters
    */
@@ -169,7 +169,7 @@ public:
   double AP() const { return this->energies_.C2(); }
 
   /**
-   *  @brief Return the self-shielding only flag
+   *  @brief Return the cross section interpretation flag
    */
   int LSSF() const { return this->energies_.L1(); }
 

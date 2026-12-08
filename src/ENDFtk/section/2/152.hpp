@@ -205,7 +205,7 @@ namespace section {
      *
      *  @param[in] zaid            the material ZAID value
      *  @param[in] awr             the atomic weight ratio
-     *  @param[in] lssf            the lssf flag
+     *  @param[in] lssf            the cross section interpretation flag
      *  @param[in] interpolation   the interpolation scheme
      *  @param[in] temperature     the temperature
      *  @param[in] dilutions       the dilution values (nsigz values)
@@ -248,7 +248,7 @@ namespace section {
      *
      *  @param[in] zaid            the material ZAID value
      *  @param[in] awr             the atomic weight ratio
-     *  @param[in] lssf            the lssf flag
+     *  @param[in] lssf            the cross section interpretation flag
      *  @param[in] interpolation   the interpolation scheme
      *  @param[in] temperature     the temperature
      *  @param[in] energies        the energy values (nunr values)
@@ -353,7 +353,7 @@ namespace section {
     static constexpr int sectionNumber() { return 152; }
 
     /**
-     *  @brief Return the self-shielding only flag
+     *  @brief Return the cross section interpretation flag
      */
     int LSSF() const { return this->lssf_; }
 

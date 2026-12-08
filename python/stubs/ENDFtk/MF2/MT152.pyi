@@ -28,7 +28,7 @@ class Section:
             self             the section
             zaid             the material ZAID value
             awr              the atomic weight ratio
-            lssf             the lssf flag
+            lssf             the cross section interpretation flag
             interpolation    the interpolation scheme
             temperature      the temperature
             dilutions        the dilution values (nsigz values)
@@ -53,7 +53,7 @@ class Section:
             self             the section
             zaid             the material ZAID value
             awr              the atomic weight ratio
-            lssf             the lssf flag
+            lssf             the cross section interpretation flag
             interpolation    the interpolation scheme
             temperature      the temperature
             energies         the energy values (nunr values)
@@ -103,7 +103,7 @@ class Section:
     @property
     def LSSF(self) -> int:
         """
-        The self-shielding only flag
+        The cross section interpretation flag
         """
     @property
     def MT(self) -> int:

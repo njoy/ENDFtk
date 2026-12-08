@@ -2564,7 +2564,7 @@ class UnresolvedEnergyDependent:
             self       the component
             spin       the target spin
             ap         the scattering radius
-            lssf        the self-shielding only flag
+            lssf        the cross section interpretation flag
             lvalues    l values and the resonance parameters
         """
     @typing.overload
@@ -2609,7 +2609,7 @@ class UnresolvedEnergyDependent:
     @property
     def LSSF(self) -> int:
         """
-        The self-shielding only flag
+        The cross section interpretation flag
         """
     @property
     def NC(self) -> int:
@@ -2694,7 +2694,7 @@ class UnresolvedEnergyDependentFissionWidths:
             self        the component
             spin        the target spin
             ap          the scattering radius
-            lssf        the self-shielding only flag
+            lssf        the cross section interpretation flag
             energies    the energy values for which fission widths are given
             lvalues     l values and the resonance parameters
         """
@@ -2745,7 +2745,7 @@ class UnresolvedEnergyDependentFissionWidths:
     @property
     def LSSF(self) -> int:
         """
-        The self-shielding only flag
+        The cross section interpretation flag
         """
     @property
     def NC(self) -> int:
@@ -3408,7 +3408,7 @@ class UnresolvedEnergyIndependent:
             self       the component
             spin       the target spin
             ap         the scattering radius
-            lssf       the self-shielding only flag
+            lssf       the cross section interpretation flag
             lvalues    l values and the resonance parameters
         """
     @typing.overload
@@ -3453,7 +3453,7 @@ class UnresolvedEnergyIndependent:
     @property
     def LSSF(self) -> int:
         """
-        The self-shielding only flag
+        The cross section interpretation flag
         """
     @property
     def NC(self) -> int:

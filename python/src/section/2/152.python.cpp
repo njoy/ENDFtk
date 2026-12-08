@@ -58,7 +58,7 @@ void wrapSection_2_152( python::module& module, python::module& ) {
     "    self             the section\n"
     "    zaid             the material ZAID value\n"
     "    awr              the atomic weight ratio\n"
-    "    lssf             the lssf flag\n"
+    "    lssf             the cross section interpretation flag\n"
     "    interpolation    the interpolation scheme\n"
     "    temperature      the temperature\n"
     "    dilutions        the dilution values (nsigz values)\n"
@@ -89,7 +89,7 @@ void wrapSection_2_152( python::module& module, python::module& ) {
     "    self             the section\n"
     "    zaid             the material ZAID value\n"
     "    awr              the atomic weight ratio\n"
-    "    lssf             the lssf flag\n"
+    "    lssf             the cross section interpretation flag\n"
     "    interpolation    the interpolation scheme\n"
     "    temperature      the temperature\n"
     "    energies         the energy values (nunr values)\n"
@@ -104,7 +104,7 @@ void wrapSection_2_152( python::module& module, python::module& ) {
 
     "LSSF",
     &Section::LSSF,
-    "The self-shielding only flag"
+    "The cross section interpretation flag"
   )
   .def_property_readonly(
 

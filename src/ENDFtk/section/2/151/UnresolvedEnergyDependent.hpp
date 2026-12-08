@@ -43,7 +43,7 @@ public:
    *
    *  @param[in] spi       the target spin value
    *  @param[in] ap        the scattering radius
-   *  @param[in] lssf      the self-shielding only flag
+   *  @param[in] lssf      the cross section interpretation flag
    *  @param[in] lvalues   the l values and the resonance parameters
    */
   UnresolvedEnergyDependent( double spi, double ap, int lssf,
