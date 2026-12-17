@@ -39,7 +39,7 @@ void wrapUnresolvedEnergyIndependent( python::module& module, python::module& vi
   component
   .def(
 
-    python::init< double, double, bool, std::vector< LValue >&& >(),
+    python::init< double, double, int, std::vector< LValue >&& >(),
     python::arg( "spin" ), python::arg( "ap" ), python::arg( "lssf" ),
     python::arg( "lvalues" ),
     "Initialise the component\n\n"
@@ -47,7 +47,7 @@ void wrapUnresolvedEnergyIndependent( python::module& module, python::module& vi
     "    self       the component\n"
     "    spin       the target spin\n"
     "    ap         the scattering radius\n"
-    "    lssf       the self-shielding only flag\n"
+    "    lssf       the cross section interpretation flag\n"
     "    lvalues    l values and the resonance parameters"
   )
   .def_property_readonly(
@@ -114,13 +114,13 @@ void wrapUnresolvedEnergyIndependent( python::module& module, python::module& vi
 
     "LSSF",
     [] ( const Component& self ) { return self.LSSF(); },
-    "The self-shielding only flag"
+    "The cross section interpretation flag"
   )
   .def_property_readonly(
 
-    "self_shielding_only",
-    [] ( const Component& self ) { return self.selfShieldingOnly(); },
-    "The self-shielding only flag"
+    "cross_section_interpretation_flag",
+    [] ( const Component& self ) { return self.crossSectionInterpretationFlag(); },
+    "The cross section interpretation flag (the LSSF flag)"
   )
   .def_property_readonly(
 

@@ -29,7 +29,7 @@ SCENARIO( "section::Type< 2, 152 >" ) {
 
       int zaid = 94239;
       double awr = 2.369986e+2;
-      bool lssf = true;
+      int lssf = 1;
       int interpolation = 2;
       double temperature = 0.;
 
@@ -154,7 +154,7 @@ SCENARIO( "section::Type< 2, 152 >" ) {
 
       int zaid = 94239;
       double awr = 2.369986e+2;
-      bool lssf = true;
+      int lssf = 1;
       int interpolation = 2;
       double temperature = 0.;
 
@@ -186,7 +186,7 @@ SCENARIO( "section::Type< 2, 152 >" ) {
 
       int zaid = 94239;
       double awr = 2.369986e+2;
-      bool lssf = true;
+      int lssf = 1;
       int interpolation = 2;
       double temperature = 0.;
 
@@ -245,7 +245,7 @@ void verifyChunkWithOneDilution( const section::Type< 2, 152 >& chunk ) {
   CHECK_THAT( 2.369986e+2, WithinRel( chunk.atomicWeightRatio() ) );
 
   CHECK( 1 == chunk.LSSF() );
-  CHECK( 1 == chunk.selfShieldingOnly() );
+  CHECK( 1 == chunk.crossSectionInterpretationFlag() );
   CHECK( 2 == chunk.interpolation() );
 
   CHECK( 19 == chunk.NW() );

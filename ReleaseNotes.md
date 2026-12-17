@@ -3,6 +3,10 @@ Given here are some release notes for ENDFtk.
 
 ## ENDFtk v1.4.0
 
+This update makes the following changes on interface functions:
+  - The LSSF property in unresolved resonance parameters now returns an `int` type rather than a `bool`. The self_shielding_only property
+    was removed and replaced with another human readable name: cross_section_interpretation_flag.
+
 The version of the tools dependency was upped to the latest version to fix an issue discovered when we added gcc-15 to our CI setup.
 
 ## ENDFtk v1.3.0

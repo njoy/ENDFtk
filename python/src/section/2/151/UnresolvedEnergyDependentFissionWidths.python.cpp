@@ -39,7 +39,7 @@ void wrapUnresolvedEnergyDependentFissionWidths( python::module& module, python:
   component
   .def(
 
-    python::init< double, double, bool, std::vector< double >&&,
+    python::init< double, double, int, std::vector< double >&&,
                   std::vector< LValue >&& >(),
     python::arg( "spin" ), python::arg( "ap" ), python::arg( "lssf" ),
     python::arg( "energies" ), python::arg( "lvalues" ),
@@ -48,7 +48,7 @@ void wrapUnresolvedEnergyDependentFissionWidths( python::module& module, python:
     "    self        the component\n"
     "    spin        the target spin\n"
     "    ap          the scattering radius\n"
-    "    lssf        the self-shielding only flag\n"
+    "    lssf        the cross section interpretation flag\n"
     "    energies    the energy values for which fission widths are given\n"
     "    lvalues     l values and the resonance parameters"
   )
@@ -116,13 +116,13 @@ void wrapUnresolvedEnergyDependentFissionWidths( python::module& module, python:
 
     "LSSF",
     [] ( const Component& self ) { return self.LSSF(); },
-    "The self-shielding only flag"
+    "The cross section interpretation flag"
   )
   .def_property_readonly(
 
-    "self_shielding_only",
-    [] ( const Component& self ) { return self.selfShieldingOnly(); },
-    "The self-shielding only flag"
+    "cross_section_interpretation_flag",
+    [] ( const Component& self ) { return self.crossSectionInterpretationFlag(); },
+    "The cross section interpretation flag (the LSSF flag)"
   )
   .def_property_readonly(
 

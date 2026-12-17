@@ -114,9 +114,9 @@ public:
   }
 
   /**
-   *  @brief Return the self-shielding only flag
+   *  @brief Return the cross section interpretation flag (the LSSF flag)
    */
-  bool selfShieldingOnly() const {
+  int crossSectionInterpretationFlag() const {
 
     return static_cast< const Derived* >( this )->LSSF();
   }

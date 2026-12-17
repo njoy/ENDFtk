@@ -20,7 +20,7 @@ class Section:
             section    the string representing the section
         """
     @typing.overload
-    def __init__(self, zaid: int, awr: float, lssf: bool, interpolation: int, temperature: float, dilutions: list[float], energies: list[float], total: list[list[float]], elastic: list[list[float]], fission: list[list[float]], capture: list[list[float]], cwtotal: list[list[float]]) -> None:
+    def __init__(self, zaid: int, awr: float, lssf: int, interpolation: int, temperature: float, dilutions: list[float], energies: list[float], total: list[list[float]], elastic: list[list[float]], fission: list[list[float]], capture: list[list[float]], cwtotal: list[list[float]]) -> None:
         """
         Initialise the section
         
@@ -28,7 +28,7 @@ class Section:
             self             the section
             zaid             the material ZAID value
             awr              the atomic weight ratio
-            lssf             the lssf flag
+            lssf             the cross section interpretation flag
             interpolation    the interpolation scheme
             temperature      the temperature
             dilutions        the dilution values (nsigz values)
@@ -45,7 +45,7 @@ class Section:
                              (nunr values of nsigz values)
         """
     @typing.overload
-    def __init__(self, zaid: float, awr: float, lssf: bool, interpolation: int, temperature: float, energies: list[float], total: list[float], elastic: list[float], fission: list[float], capture: list[float], cwtotal: list[float]) -> None:
+    def __init__(self, zaid: float, awr: float, lssf: int, interpolation: int, temperature: float, energies: list[float], total: list[float], elastic: list[float], fission: list[float], capture: list[float], cwtotal: list[float]) -> None:
         """
         Initialise the section for infinite dilution only
         
@@ -53,7 +53,7 @@ class Section:
             self             the section
             zaid             the material ZAID value
             awr              the atomic weight ratio
-            lssf             the lssf flag
+            lssf             the cross section interpretation flag
             interpolation    the interpolation scheme
             temperature      the temperature
             energies         the energy values (nunr values)
@@ -101,9 +101,9 @@ class Section:
         The unresolved resonance energies
         """
     @property
-    def LSSF(self) -> bool:
+    def LSSF(self) -> int:
         """
-        The self-shielding only flag
+        The cross section interpretation flag
         """
     @property
     def MT(self) -> int:
@@ -161,6 +161,11 @@ class Section:
         The capture cross section values for each energy and dilution
         """
     @property
+    def cross_section_interpretation_flag(self) -> int:
+        """
+        The cross section interpretation flag (the LSSF flag)
+        """
+    @property
     def current_weighted_total(self) -> ...:
         """
         The current weighted total cross section values for each energy and dilution
@@ -214,11 +219,6 @@ class Section:
     def section_number(self) -> int:
         """
         The MT number of the section
-        """
-    @property
-    def self_shielding_only(self) -> bool:
-        """
-        The self-shielding only flag
         """
     @property
     def target_identifier(self) -> int:

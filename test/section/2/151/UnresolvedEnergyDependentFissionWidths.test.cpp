@@ -28,7 +28,7 @@ SCENARIO( "UnresolvedEnergyDependentFissionWidths" ) {
 
       double spi = 0.0;
       double ap = 0.888;
-      bool lssf = false;
+      int lssf = 0;
       std::vector< double > energies =
         { 5.700000e+3, 7.000000e+3, 8.000000e+3, 9.000000e+3, 1.000000e+4,
           1.200000e+4, 1.400000e+4, 1.600000e+4, 1.800000e+4, 2.000000e+4,
@@ -99,7 +99,7 @@ SCENARIO( "UnresolvedEnergyDependentFissionWidths" ) {
 
       double spi = 0.0;
       double ap = 0.888;
-      bool lssf = false;
+      int lssf = 0;
       std::vector< double > energies =
         { 5.700000e+3, 7.000000e+3, 8.000000e+3, 9.000000e+3, 1.000000e+4,
           1.200000e+4, 1.400000e+4, 1.600000e+4, 1.800000e+4, 2.000000e+4 };
@@ -117,7 +117,7 @@ SCENARIO( "UnresolvedEnergyDependentFissionWidths" ) {
 
       double spi = 0.0;
       double ap = 0.888;
-      bool lssf = false;
+      int lssf = 0;
       std::vector< double > energies =
         { 5.700000e+3, 7.000000e+3, 8.000000e+3, 9.000000e+3, 1.000000e+4,
           1.200000e+4, 1.400000e+4, 1.600000e+4, 1.800000e+4, 2.000000e+4 };
@@ -206,8 +206,8 @@ void verifyChunk( const UnresolvedEnergyDependentFissionWidths& chunk ) {
   CHECK_THAT( 0.0, WithinRel( chunk.spin() ) );
   CHECK_THAT( 0.888, WithinRel( chunk.AP() ) );
   CHECK_THAT( 0.888, WithinRel( chunk.scatteringRadius() ) );
-  CHECK( false == chunk.LSSF() );
-  CHECK( false == chunk.selfShieldingOnly() );
+  CHECK( 0 == chunk.LSSF() );
+  CHECK( 0 == chunk.crossSectionInterpretationFlag() );
 
   CHECK( 2 == chunk.NLS() );
 

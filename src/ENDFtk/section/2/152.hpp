@@ -28,7 +28,7 @@ namespace section {
 
     /* fields */
 
-    bool lssf_;
+    int lssf_;
     int interpolation_;
     ListRecord data_;
 
@@ -179,7 +179,7 @@ namespace section {
     /**
      *  @brief Intermediate private constructor
      */
-    Type( int zaid, double awr, bool lssf, int interpolation,
+    Type( int zaid, double awr, int lssf, int interpolation,
           ListRecord&& list ) :
       BaseWithoutMT( zaid, awr ), lssf_( lssf ), interpolation_( interpolation ),
       data_( std::move( list ) ) {
@@ -205,7 +205,7 @@ namespace section {
      *
      *  @param[in] zaid            the material ZAID value
      *  @param[in] awr             the atomic weight ratio
-     *  @param[in] lssf            the lssf flag
+     *  @param[in] lssf            the cross section interpretation flag
      *  @param[in] interpolation   the interpolation scheme
      *  @param[in] temperature     the temperature
      *  @param[in] dilutions       the dilution values (nsigz values)
@@ -221,7 +221,7 @@ namespace section {
      *  @param[in] cwTotal         the current weighted total cross section values
      *                             (nunr values of nsigz values)
      */
-    Type( int zaid, double awr, bool lssf, int interpolation, double temperature,
+    Type( int zaid, double awr, int lssf, int interpolation, double temperature,
           std::vector< double >&& dilutions, std::vector< double >&& energies,
           std::vector< std::vector< double > >&& total,
           std::vector< std::vector< double > >&& elastic,
@@ -248,7 +248,7 @@ namespace section {
      *
      *  @param[in] zaid            the material ZAID value
      *  @param[in] awr             the atomic weight ratio
-     *  @param[in] lssf            the lssf flag
+     *  @param[in] lssf            the cross section interpretation flag
      *  @param[in] interpolation   the interpolation scheme
      *  @param[in] temperature     the temperature
      *  @param[in] energies        the energy values (nunr values)
@@ -259,7 +259,7 @@ namespace section {
      *  @param[in] cwTotal         the current weighted total cross section values
      *                             (nunr values)
      */
-    Type( int zaid, double awr, bool lssf, int interpolation, double temperature,
+    Type( int zaid, double awr, int lssf, int interpolation, double temperature,
           std::vector< double >&& energies, std::vector< double >&& total,
           std::vector< double >&& elastic, std::vector< double >&& fission,
           std::vector< double >&& capture, std::vector< double >&& cwTotal )
@@ -353,14 +353,14 @@ namespace section {
     static constexpr int sectionNumber() { return 152; }
 
     /**
-     *  @brief Return the self-shielding only flag
+     *  @brief Return the cross section interpretation flag
      */
-    bool LSSF() const { return this->lssf_; }
+    int LSSF() const { return this->lssf_; }
 
     /**
-     *  @brief Return the self-shielding only flag
+     *  @brief Return the cross section interpretation flag (the LSSF flag)
      */
-    bool selfShieldingOnly() const { return this->LSSF(); }
+    int crossSectionInterpretationFlag() const { return this->LSSF(); }
 
     /**
      *  @brief Return the interpolation flag

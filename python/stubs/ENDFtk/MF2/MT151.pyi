@@ -2556,7 +2556,7 @@ class UnresolvedEnergyDependent:
             mt        the MT number of the section
         """
     @typing.overload
-    def __init__(self, spin: float, ap: float, lssf: bool, lvalues: list[UnresolvedEnergyDependentLValue]) -> None:
+    def __init__(self, spin: float, ap: float, lssf: int, lvalues: list[UnresolvedEnergyDependentLValue]) -> None:
         """
         Initialise the component
         
@@ -2564,7 +2564,7 @@ class UnresolvedEnergyDependent:
             self       the component
             spin       the target spin
             ap         the scattering radius
-            lssf        the self-shielding only flag
+            lssf        the cross section interpretation flag
             lvalues    l values and the resonance parameters
         """
     @typing.overload
@@ -2607,9 +2607,9 @@ class UnresolvedEnergyDependent:
         The resonance type (resolved or unresolved)
         """
     @property
-    def LSSF(self) -> bool:
+    def LSSF(self) -> int:
         """
-        The self-shielding only flag
+        The cross section interpretation flag
         """
     @property
     def NC(self) -> int:
@@ -2632,6 +2632,11 @@ class UnresolvedEnergyDependent:
         The average fission flag
         """
     @property
+    def cross_section_interpretation_flag(self) -> int:
+        """
+        The cross section interpretation flag (the LSSF flag)
+        """
+    @property
     def l_values(self) -> ...:
         """
         The l values and its resonance parameters
@@ -2650,11 +2655,6 @@ class UnresolvedEnergyDependent:
     def scattering_radius(self) -> float:
         """
         The scattering radius
-        """
-    @property
-    def self_shielding_only(self) -> bool:
-        """
-        The self-shielding only flag
         """
     @property
     def spin(self) -> float:
@@ -2686,7 +2686,7 @@ class UnresolvedEnergyDependentFissionWidths:
             mt        the MT number of the section
         """
     @typing.overload
-    def __init__(self, spin: float, ap: float, lssf: bool, energies: list[float], lvalues: list[UnresolvedEnergyDependentFissionWidthsLValue]) -> None:
+    def __init__(self, spin: float, ap: float, lssf: int, energies: list[float], lvalues: list[UnresolvedEnergyDependentFissionWidthsLValue]) -> None:
         """
         Initialise the component
         
@@ -2694,7 +2694,7 @@ class UnresolvedEnergyDependentFissionWidths:
             self        the component
             spin        the target spin
             ap          the scattering radius
-            lssf        the self-shielding only flag
+            lssf        the cross section interpretation flag
             energies    the energy values for which fission widths are given
             lvalues     l values and the resonance parameters
         """
@@ -2743,9 +2743,9 @@ class UnresolvedEnergyDependentFissionWidths:
         The resonance type (resolved or unresolved)
         """
     @property
-    def LSSF(self) -> bool:
+    def LSSF(self) -> int:
         """
-        The self-shielding only flag
+        The cross section interpretation flag
         """
     @property
     def NC(self) -> int:
@@ -2773,6 +2773,11 @@ class UnresolvedEnergyDependentFissionWidths:
         The average fission flag
         """
     @property
+    def cross_section_interpretation_flag(self) -> int:
+        """
+        The cross section interpretation flag (the LSSF flag)
+        """
+    @property
     def energies(self) -> ...:
         """
         The energy values
@@ -2796,11 +2801,6 @@ class UnresolvedEnergyDependentFissionWidths:
     def scattering_radius(self) -> float:
         """
         The scattering radius
-        """
-    @property
-    def self_shielding_only(self) -> bool:
-        """
-        The self-shielding only flag
         """
     @property
     def spin(self) -> float:
@@ -3400,7 +3400,7 @@ class UnresolvedEnergyIndependent:
             mt        the MT number of the section
         """
     @typing.overload
-    def __init__(self, spin: float, ap: float, lssf: bool, lvalues: list[UnresolvedEnergyIndependentLValue]) -> None:
+    def __init__(self, spin: float, ap: float, lssf: int, lvalues: list[UnresolvedEnergyIndependentLValue]) -> None:
         """
         Initialise the component
         
@@ -3408,7 +3408,7 @@ class UnresolvedEnergyIndependent:
             self       the component
             spin       the target spin
             ap         the scattering radius
-            lssf       the self-shielding only flag
+            lssf       the cross section interpretation flag
             lvalues    l values and the resonance parameters
         """
     @typing.overload
@@ -3451,9 +3451,9 @@ class UnresolvedEnergyIndependent:
         The resonance type (resolved or unresolved)
         """
     @property
-    def LSSF(self) -> bool:
+    def LSSF(self) -> int:
         """
-        The self-shielding only flag
+        The cross section interpretation flag
         """
     @property
     def NC(self) -> int:
@@ -3476,6 +3476,11 @@ class UnresolvedEnergyIndependent:
         The average fission flag
         """
     @property
+    def cross_section_interpretation_flag(self) -> int:
+        """
+        The cross section interpretation flag (the LSSF flag)
+        """
+    @property
     def l_values(self) -> ...:
         """
         The l values and its resonance parameters
@@ -3494,11 +3499,6 @@ class UnresolvedEnergyIndependent:
     def scattering_radius(self) -> float:
         """
         The scattering radius
-        """
-    @property
-    def self_shielding_only(self) -> bool:
-        """
-        The self-shielding only flag
         """
     @property
     def spin(self) -> float:

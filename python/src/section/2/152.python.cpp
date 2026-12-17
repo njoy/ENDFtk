@@ -41,7 +41,7 @@ void wrapSection_2_152( python::module& module, python::module& ) {
   section
   .def(
 
-    python::init< int, double, bool, int, double,
+    python::init< int, double, int, int, double,
                   std::vector< double >&&, std::vector< double >&&,
                   std::vector< std::vector< double > >&&,
                   std::vector< std::vector< double > >&&,
@@ -58,7 +58,7 @@ void wrapSection_2_152( python::module& module, python::module& ) {
     "    self             the section\n"
     "    zaid             the material ZAID value\n"
     "    awr              the atomic weight ratio\n"
-    "    lssf             the lssf flag\n"
+    "    lssf             the cross section interpretation flag\n"
     "    interpolation    the interpolation scheme\n"
     "    temperature      the temperature\n"
     "    dilutions        the dilution values (nsigz values)\n"
@@ -76,7 +76,7 @@ void wrapSection_2_152( python::module& module, python::module& ) {
   )
   .def(
 
-    python::init< double, double, bool, int, double,
+    python::init< double, double, int, int, double,
                   std::vector< double >&&, std::vector< double >&&,
                   std::vector< double >&&, std::vector< double >&&,
                   std::vector< double >&&, std::vector< double >&& >(),
@@ -89,7 +89,7 @@ void wrapSection_2_152( python::module& module, python::module& ) {
     "    self             the section\n"
     "    zaid             the material ZAID value\n"
     "    awr              the atomic weight ratio\n"
-    "    lssf             the lssf flag\n"
+    "    lssf             the cross section interpretation flag\n"
     "    interpolation    the interpolation scheme\n"
     "    temperature      the temperature\n"
     "    energies         the energy values (nunr values)\n"
@@ -104,13 +104,13 @@ void wrapSection_2_152( python::module& module, python::module& ) {
 
     "LSSF",
     &Section::LSSF,
-    "The self-shielding only flag"
+    "The cross section interpretation flag"
   )
   .def_property_readonly(
 
-    "self_shielding_only",
-    &Section::selfShieldingOnly,
-    "The self-shielding only flag"
+    "cross_section_interpretation_flag",
+    &Section::crossSectionInterpretationFlag,
+    "The cross section interpretation flag (the LSSF flag)"
   )
   .def_property_readonly(
 

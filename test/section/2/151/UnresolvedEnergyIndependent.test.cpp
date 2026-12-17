@@ -27,7 +27,7 @@ SCENARIO( "UnresolvedEnergyIndependent" ) {
 
       double spin = 0.0;
       double ap = 0.6233;
-      bool lssf = false;
+      int lssf = 0;
 
       std::vector< LValue > lvalues =
         { { 138.709, 0,
@@ -87,7 +87,7 @@ SCENARIO( "UnresolvedEnergyIndependent" ) {
 
       double spin = 0.0;
       double ap = 0.6233;
-      bool lssf = false;
+      int lssf = 0;
 
       std::vector< LValue > lvalues = {};
 
@@ -139,8 +139,8 @@ void verifyChunk( const UnresolvedEnergyIndependent& chunk ) {
   CHECK_THAT( 0.0, WithinRel( chunk.spin() ) );
   CHECK_THAT( 0.6233, WithinRel( chunk.AP() ) );
   CHECK_THAT( 0.6233, WithinRel( chunk.scatteringRadius() ) );
-  CHECK( false == chunk.LSSF() );
-  CHECK( false == chunk.selfShieldingOnly() );
+  CHECK( 0 == chunk.LSSF() );
+  CHECK( 0 == chunk.crossSectionInterpretationFlag() );
 
   CHECK( 3 == chunk.NLS() );
 

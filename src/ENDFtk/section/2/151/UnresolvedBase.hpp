@@ -12,7 +12,7 @@ class UnresolvedBase : public UnresolvedBaseWithoutSpin< Derived, LValue > {
 
   double spi_;
   double ap_;
-  bool lssf_;
+  int lssf_;
 
 protected:
 
@@ -31,10 +31,10 @@ protected:
    *
    *  @param[in] spi       the target spin value
    *  @param[in] ap        the scattering radius
-   *  @param[in] lssf      the self-shielding only flag
+   *  @param[in] lssf      the cross section interpretation flag
    *  @param[in] lvalues   the l values and the resonance parameters
    */
-  UnresolvedBase( double spi, double ap, bool lssf,
+  UnresolvedBase( double spi, double ap, int lssf,
                   std::vector< LValue >&& lvalues ) :
       // no need for a try ... catch: nothing can go wrong here
       UnresolvedBaseWithoutSpin< Derived >( std::move( lvalues ) ),
@@ -86,16 +86,16 @@ public:
   double AP() const { return this->ap_; }
 
   /**
-   *  @brief Return the self-shielding only flag
+   *  @brief Return the cross section interpretation flag
    */
-  bool LSSF() const { return this->lssf_; }
+  int LSSF() const { return this->lssf_; }
 
   using UnresolvedBaseWithoutSpin< Derived >::type;
   using UnresolvedBaseWithoutSpin< Derived >::representation;
   using UnresolvedBaseWithoutSpin< Derived >::averageFissionWidthFlag;
   using UnresolvedBaseWithoutSpin< Derived >::spin;
   using UnresolvedBaseWithoutSpin< Derived >::scatteringRadius;
-  using UnresolvedBaseWithoutSpin< Derived >::selfShieldingOnly;
+  using UnresolvedBaseWithoutSpin< Derived >::crossSectionInterpretationFlag;
   using UnresolvedBaseWithoutSpin< Derived >::NLS;
   using UnresolvedBaseWithoutSpin< Derived >::numberLValues;
   using UnresolvedBaseWithoutSpin< Derived >::lValues;

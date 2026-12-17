@@ -43,10 +43,10 @@ public:
    *
    *  @param[in] spin      the target spin value
    *  @param[in] ap        the scattering radius
-   *  @param[in] lssf      the self-shielding only flag
+   *  @param[in] lssf      the cross section interpretation flag
    *  @param[in] lvalues   the l values and the resonance parameters
    */
-  UnresolvedEnergyIndependent( double spin, double ap, bool lssf,
+  UnresolvedEnergyIndependent( double spin, double ap, int lssf,
                                std::vector< LValue >&& lvalues )
       // no need for a try ... catch: nothing can go wrong here
       try: UnresolvedBase( spin, ap, lssf, std::move( lvalues ) ) {}
@@ -104,7 +104,7 @@ public:
   using UnresolvedBase::AP;
   using UnresolvedBase::scatteringRadius;
   using UnresolvedBase::LSSF;
-  using UnresolvedBase::selfShieldingOnly;
+  using UnresolvedBase::crossSectionInterpretationFlag;
 
   using UnresolvedBase::type;
   using UnresolvedBase::representation;
